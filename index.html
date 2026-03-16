@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFlow | Elevate Your Career</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ec5b13',
+                        secondary: '#221610',
+                        accent: '#ff8c42',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfbfb;
+            color: #221610;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-gradient {
+            background: linear-gradient(-45deg, #ec5b13, #ff8c42, #221610, #ec5b13);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(236, 91, 19, 0.3);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass rounded-2xl px-6 py-3 shadow-lg border border-white/20">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-3xl font-extrabold">work_history</span>
+                <span class="text-2xl font-800 tracking-tighter text-secondary">CareerFlow</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-secondary/70">
+                <a href="posting.html" class="hover:text-primary transition-colors">Find Jobs</a>
+                <a href="companies.html" class="hover:text-primary transition-colors">Companies</a>
+                <a href="#" class="hover:text-primary transition-colors">Resources</a>
+                <div class="relative">
+                    <input aria-label="Search jobs" class="pl-3 pr-10 py-2 rounded-full border border-white/30 bg-white/90 text-sm w-64" placeholder="Search jobs, skills" id="globalSearchInput" />
+                    <button id="globalSearchBtn" aria-label="Search" class="absolute right-1 top-1/2 -translate-y-1/2 text-sm text-secondary/60 px-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="login_page.html" class="text-sm font-bold text-secondary hover:text-primary transition-colors">Login</a>
+                <a href="login_page.html" class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all hover:scale-105 active:scale-95">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[100px] animate-float"></div>
+        <div class="absolute bottom-10 -right-20 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] animate-float" style="animation-delay: -2s"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    Future of Hiring is Here
+                </div>
+                <h1 class="text-6xl md:text-8xl font-800 tracking-tight leading-[0.9] text-secondary">
+                    Find your <span class="text-primary italic">dream</span> career <span class="text-glow">now.</span>
+                </h1>
+                <p class="text-lg text-secondary/60 max-w-lg leading-relaxed">
+                    Connect with over 10,000+ top companies and find roles that match your passion and skills. No more generic applications.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="login_page.html" class="bg-secondary text-white px-8 py-4 rounded-2xl font-800 text-lg shadow-2xl hover:bg-secondary/90 transition-all hover:-translate-y-1">Start Exploring</a>
+                    <div class="flex items-center gap-3 px-6 py-4 glass rounded-2xl border border-secondary/5">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-300 border-2 border-white overflow-hidden"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=1" alt="avatar"></div>
+                            <div class="w-10 h-10 rounded-full bg-slate-400 border-2 border-white overflow-hidden"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=2" alt="avatar"></div>
+                            <div class="w-10 h-10 rounded-full bg-slate-500 border-2 border-white overflow-hidden"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=3" alt="avatar"></div>
+                        </div>
+                        <span class="text-sm font-bold text-secondary/80">Join 50k+ seekers</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="relative z-10 glass rounded-[2rem] p-4 shadow-2xl transition-transform hover:rotate-2 duration-700">
+                    <div class="bg-secondary rounded-[1.5rem] overflow-hidden aspect-square flex items-center justify-center p-8 relative">
+                        <div class="absolute inset-0 hero-gradient opacity-30"></div>
+                        <span class="material-symbols-outlined text-[10rem] text-white/90 relative z-10">rocket_launch</span>
+                    </div>
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 rounded-3xl blur-2xl -z-10 animate-float"></div>
+                <div class="absolute -bottom-10 -left-10 w-60 h-60 bg-accent/20 rounded-full blur-3xl -z-10 animate-float" style="animation-delay: -3s"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-24 bg-secondary">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center space-y-2">
+                    <div class="text-4xl md:text-5xl font-800 text-primary">12k+</div>
+                    <div class="text-sm text-white/50 uppercase tracking-widest font-bold">Active Jobs</div>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="text-4xl md:text-5xl font-800 text-primary">850+</div>
+                    <div class="text-sm text-white/50 uppercase tracking-widest font-bold">Top Companies</div>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="text-4xl md:text-5xl font-800 text-primary">24h</div>
+                    <div class="text-sm text-white/50 uppercase tracking-widest font-bold">Avg Response</div>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="text-4xl md:text-5xl font-800 text-primary">92%</div>
+                    <div class="text-sm text-white/50 uppercase tracking-widest font-bold">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 space-y-4">
+                <h2 class="text-4xl md:text-6xl font-800 text-secondary tracking-tight">Why <span class="text-primary italic">CareerFlow?</span></h2>
+                <p class="text-secondary/60 max-w-2xl mx-auto">We've reimagined the job search experience from the ground up to focus on what matters: your growth.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-[2rem] border border-secondary/5 hover:border-primary/20 transition-all hover:-translate-y-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">bolt</span>
+                    </div>
+                    <h3 class="text-2xl font-800 mb-4 text-secondary">Instant Matching</h3>
+                    <p class="text-secondary/50 leading-relaxed font-medium">Our AI analyzes your skills and matches you with roles instantly. No more manual searching.</p>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] border border-secondary/5 hover:border-primary/20 transition-all hover:-translate-y-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">verified_user</span>
+                    </div>
+                    <h3 class="text-2xl font-800 mb-4 text-secondary">Verified Founders</h3>
+                    <p class="text-secondary/50 leading-relaxed font-medium">Connect directly with verified founders and hiring managers. Skip the black holes.</p>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] border border-secondary/5 hover:border-primary/20 transition-all hover:-translate-y-2 group">
+                    <div class="w-16 h-16 rounded-2xl bg-secondary/5 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">monitoring</span>
+                    </div>
+                    <h3 class="text-2xl font-800 mb-4 text-secondary">Career Growth</h3>
+                    <p class="text-secondary/50 leading-relaxed font-medium">Get personalized insights and skill recommendations to land your next big promotion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="space-y-4 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 text-primary">
+                    <span class="material-symbols-outlined text-3xl font-extrabold">work_history</span>
+                    <span class="text-2xl font-800 tracking-tighter text-white">CareerFlow</span>
+                </div>
+                <p class="text-white/40 max-w-xs text-sm">Building the future of professional connections. Join the revolution.</p>
+            </div>
+            
+            <div class="flex gap-12 text-sm font-bold text-white/60">
+                <a href="#" class="hover:text-primary transition-colors">Twitter</a>
+                <a href="#" class="hover:text-primary transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-primary transition-colors">Instagram</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-white/5 text-center text-white/20 text-xs">
+            © 2024 CareerFlow Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll implementation or small animations could go here
+    </script>
+</body>
+</html>

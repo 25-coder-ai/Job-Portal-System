@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerFlow | Personalize Your Journey</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    /* Custom styles for the file upload hover state */
+    .drop-zone--over {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    /* Chip styling for manual entries */
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      background-color: #f3f4f6;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+<!-- BEGIN: MainHeader -->
+<header class="bg-white/80 backdrop-blur-md border-b border-primary/10 py-6 sticky top-0 z-50">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">work_history</span>
+<div>
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight">CareerFlow</h1>
+<p class="text-xs text-slate-500 font-medium italic">Kickstart your career journey today.</p>
+</div>
+</div>
+<div class="hidden sm:block">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-widest">
+            Step 1: Profile Setup
+          </span>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: OnboardingFormContainer -->
+<main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden" data-purpose="form-card">
+<form class="p-8 space-y-10" id="onboarding-form">
+<!-- BEGIN: PersonalInformationSection -->
+<section data-purpose="personal-info-section">
+<div class="mb-6">
+<h2 class="text-lg font-semibold text-gray-900">Personal Information</h2>
+<p class="text-sm text-gray-500">Tell us a bit about yourself to help recruiters find you.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Full Name Input -->
+<div class="col-span-2">
+<label class="block text-sm font-medium text-gray-700 mb-1" for="full_name">Full Name</label>
+<input class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2.5 border" id="full_name" name="full_name" placeholder="John Doe" required="" type="text"/>
+</div>
+<!-- Age Input -->
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 mb-1" for="age">Age</label>
+<input class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2.5 border" id="age" max="100" min="16" name="age" placeholder="e.g. 21" type="number"/>
+</div>
+<!-- Years of Experience Input -->
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 mb-1" for="experience">Years of Experience</label>
+<select class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2.5 border" id="experience" name="experience">
+<option value="0">Student / No experience</option>
+<option value="0-1">Less than 1 year</option>
+<option value="1-2">1 - 2 years</option>
+<option value="3+">3+ years</option>
+</select>
+</div>
+</div>
+</section>
+<!-- END: PersonalInformationSection -->
+<hr class="border-gray-100"/>
+<!-- BEGIN: CareerPreferencesSection -->
+<section data-purpose="career-preferences-section">
+<div class="mb-6">
+<h2 class="text-lg font-semibold text-gray-900">Career Preferences</h2>
+<p class="text-sm text-gray-500">What kind of work are you looking for?</p>
+</div>
+<div class="space-y-6">
+<!-- Preferred Roles (Multi-select style) -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-3">Preferred Roles (Select all that apply)</label>
+<div class="flex flex-wrap gap-2" data-purpose="role-chips-container">
+<label class="relative">
+<input class="peer sr-only" name="roles" type="checkbox" value="frontend"/>
+<span class="px-4 py-2 rounded-full border border-gray-200 text-sm cursor-pointer hover:bg-gray-50 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all block">Frontend Developer</span>
+</label>
+<label class="relative">
+<input class="peer sr-only" name="roles" type="checkbox" value="backend"/>
+<span class="px-4 py-2 rounded-full border border-gray-200 text-sm cursor-pointer hover:bg-gray-50 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all block">Backend Developer</span>
+</label>
+<label class="relative">
+<input class="peer sr-only" name="roles" type="checkbox" value="design"/>
+<span class="px-4 py-2 rounded-full border border-gray-200 text-sm cursor-pointer hover:bg-gray-50 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all block">UI/UX Designer</span>
+</label>
+<label class="relative">
+<input class="peer sr-only" name="roles" type="checkbox" value="marketing"/>
+<span class="px-4 py-2 rounded-full border border-gray-200 text-sm cursor-pointer hover:bg-gray-50 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all block">Digital Marketing</span>
+</label>
+<label class="relative">
+<input class="peer sr-only" name="roles" type="checkbox" value="product"/>
+<span class="px-4 py-2 rounded-full border border-gray-200 text-sm cursor-pointer hover:bg-gray-50 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all block">Product Management</span>
+</label>
+</div>
+</div>
+<!-- Skills Section -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1" for="skill-input">Skills</label>
+<p class="text-xs text-gray-400 mb-3">Add skills you're proficient in. Type and press enter.</p>
+<div class="flex flex-wrap gap-2 mb-3" data-purpose="skill-tags" id="skill-chips-container">
+<!-- Pre-made suggested chips -->
+<button class="skill-chip hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-colors" onclick="this.remove()" type="button">JavaScript <span class="ml-2 text-gray-400">×</span></button>
+<button class="skill-chip hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-colors" onclick="this.remove()" type="button">Figma <span class="ml-2 text-gray-400">×</span></button>
+</div>
+<input class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2.5 border" id="skill-input" placeholder="Add a skill..." type="text"/>
+</div>
+</div>
+</section>
+<!-- END: CareerPreferencesSection -->
+<hr class="border-gray-100"/>
+<!-- BEGIN: ResumeUploadSection -->
+<section data-purpose="resume-upload-section">
+<div class="mb-6">
+<h2 class="text-lg font-semibold text-gray-900">Resume Upload</h2>
+<p class="text-sm text-gray-500">Upload your resume to help our AI match you better.</p>
+</div>
+<div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-400 transition-colors bg-gray-50" id="drop-zone">
+<div class="space-y-1 text-center">
+<!-- Upload Icon -->
+<svg aria-hidden="true" class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 48 48">
+<path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="flex text-sm text-gray-600">
+<label class="relative cursor-pointer bg-transparent rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none" for="file-upload">
+<span>Upload a file</span>
+<input accept=".pdf,.doc,.docx" class="sr-only" id="file-upload" name="file-upload" type="file"/>
+</label>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="text-xs text-gray-500">PDF, DOC, DOCX up to 10MB</p>
+<!-- Selected File Name Container -->
+<p class="text-xs font-medium text-blue-600 mt-2 hidden" id="file-name-display"></p>
+</div>
+</div>
+</section>
+<!-- END: ResumeUploadSection -->
+<!-- BEGIN: FormActions -->
+<div class="pt-6 flex flex-col space-y-4">
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors items-center gap-2" type="submit">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+            Match with AI
+          </button>
+<p class="text-center text-xs text-gray-400">By clicking "Match with AI", you agree to our terms of service.</p>
+</div>
+<!-- END: FormActions -->
+</form>
+</div>
+</main>
+<!-- END: OnboardingFormContainer -->
+<!-- BEGIN: Footer -->
+<footer class="py-8 border-t border-gray-200 bg-white">
+<div class="max-w-3xl mx-auto px-4 text-center">
+<p class="text-sm text-gray-500">© 2023 CareerLaunch Onboarding System. All rights reserved.</p>
+</div>
+</footer>
+<!-- END: Footer -->
+<script data-purpose="skill-input-handler">
+    /**
+     * Handles the creation of skill chips when a user types a skill and presses Enter.
+     */
+    const skillInput = document.getElementById('skill-input');
+    const skillContainer = document.getElementById('skill-chips-container');
+
+    skillInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const value = this.value.trim();
+        if (value) {
+          createSkillChip(value);
+          this.value = '';
+        }
+      }
+    });
+
+    function createSkillChip(text) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'skill-chip hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-colors';
+      chip.innerHTML = `${text} <span class="ml-2 text-gray-400">×</span>`;
+      chip.onclick = function() { this.remove(); };
+      skillContainer.appendChild(chip);
+    }
+  </script>
+<script data-purpose="file-upload-handler">
+    /**
+     * Handles file input display and basic drag-and-drop feedback.
+     */
+    const fileInput = document.getElementById('file-upload');
+    const fileNameDisplay = document.getElementById('file-name-display');
+    const dropZone = document.getElementById('drop-zone');
+
+    fileInput.addEventListener('change', function(e) {
+      if (this.files && this.files.length > 0) {
+        fileNameDisplay.textContent = `Selected: ${this.files[0].name}`;
+        fileNameDisplay.classList.remove('hidden');
+      }
+    });
+
+    ['dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }, false);
+    });
+
+    dropZone.addEventListener('dragover', () => dropZone.classList.add('drop-zone--over'));
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-zone--over'));
+    dropZone.addEventListener('drop', (e) => {
+      dropZone.classList.remove('drop-zone--over');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        fileNameDisplay.textContent = `Selected: ${files[0].name}`;
+        fileNameDisplay.classList.remove('hidden');
+      }
+    });
+  </script>
+<script data-purpose="form-submission-interceptor">
+    /**
+     * Intercepts the form submission to prevent actual page reload during demo.
+     */
+    document.getElementById('onboarding-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = 'Matching with AI...';
+
+          // Collect form data
+          const form = document.getElementById('onboarding-form');
+          const formData = new FormData(form);
+          const roles = [];
+          form.querySelectorAll('input[name="roles"]:checked').forEach(i => roles.push(i.value));
+
+          const skills = [];
+          document.querySelectorAll('#skill-chips-container .skill-chip').forEach(chip => {
+            skills.push(chip.textContent.replace('×','').trim());
+          });
+
+          const payload = {
+            full_name: formData.get('full_name'),
+            age: formData.get('age'),
+            experience: formData.get('experience'),
+            roles,
+            skills
+          };
+
+          // Send profile to backend
+          fetch('/api/seeker/profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(r => r.json()).then(async data => {
+            if (!data.ok) throw new Error(data.message || 'Failed to save profile');
+            const seekerId = data.seekerId;
+
+            // If a resume file is provided, upload it
+            const fileInput = document.getElementById('file-upload');
+            if (fileInput.files && fileInput.files.length > 0) {
+              const up = new FormData();
+              up.append('resume', fileInput.files[0]);
+              up.append('seekerId', seekerId);
+              await fetch('/api/seeker/uploadResume', { method: 'POST', body: up });
+            }
+
+            // Request matches from server
+            const matchRes = await fetch(`/api/match/${seekerId}`);
+            const matches = await matchRes.json();
+            localStorage.setItem('matches', JSON.stringify(matches));
+            window.location.href = 'seeker_dashboard.html';
+          }).catch(err => {
+            alert(err.message);
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Match with AI';
+          });
+    });
+  </script>
+</body></html>

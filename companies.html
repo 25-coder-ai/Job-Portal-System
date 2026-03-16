@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companies — CareerFlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:Outfit,system-ui,Arial,sans-serif}</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white shadow sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-primary">
+        <span class="material-symbols-outlined text-3xl">work_history</span>
+        <span class="text-xl font-bold text-slate-900">CareerFlow</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+        <a href="index.html" class="hover:text-primary">Home</a>
+        <a href="companies.html" class="font-semibold text-primary">Companies</a>
+        <a href="login_page.html" class="hover:text-primary">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">Companies</h1>
+    <p class="text-sm text-gray-500 mb-6">Browse participating companies. Hover over a logo to see the name.</p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      <!-- Each item is a group: image + hover name -->
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Acme" alt="Acme logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Acme Corp</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=DataWorks" alt="DataWorks logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">DataWorks</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=BlueSky" alt="BlueSky logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">BlueSky</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=NextGen" alt="NextGen logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">NextGen</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=GreenTech" alt="GreenTech logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">GreenTech</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=FinServe" alt="FinServe logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">FinServe</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Orbit" alt="Orbit logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Orbit Systems</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Stellar" alt="Stellar logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Stellar</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Nova" alt="Nova logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Nova Labs</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Atlas" alt="Atlas logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Atlas</span>
+      </div>
+
+      <div class="group relative flex items-center justify-center bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
+        <img src="https://api.dicebear.com/7.x/identicon/svg?seed=Pulse" alt="Pulse logo" class="w-20 h-20 object-contain"/>
+        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs rounded-full bg-black text-white opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">Pulse</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12 py-8 text-center text-sm text-gray-500">© 2026 CareerFlow</footer>
+</body>
+</html>

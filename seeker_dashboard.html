@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seeker Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,system-ui,Arial,sans-serif}</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white shadow p-4 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+      <h1 class="text-xl font-bold">CareerFlow — Dashboard</h1>
+      <div class="flex items-center gap-3">
+        <input id="dashSearch" placeholder="Search jobs, companies, skills" class="px-3 py-2 border rounded-full text-sm w-60" />
+        <div id="summary" class="text-sm text-gray-600"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-6">
+    <div class="flex items-center justify-between mb-6">
+      <nav class="flex items-center gap-3">
+        <button id="tabMatches" class="px-3 py-2 bg-blue-600 text-white rounded">Matches</button>
+        <button id="tabResume" class="px-3 py-2 border rounded">Resume</button>
+        <button id="tabProfile" class="px-3 py-2 border rounded">Profile</button>
+        <button id="tabCalendar" class="px-3 py-2 border rounded">Calendar</button>
+      </nav>
+      <div>
+        <button id="logoutBtn" class="text-sm text-gray-600">Logout</button>
+      </div>
+    </div>
+
+    <section id="panelMatches" class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Suggested Jobs</h2>
+      <div id="matches" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <section id="panelResume" class="hidden mb-6">
+      <h2 class="text-lg font-semibold mb-2">Resume</h2>
+      <div id="resumeArea" class="bg-white p-4 rounded shadow min-h-[120px] text-sm text-gray-700"></div>
+      <div class="mt-3">
+        <a id="downloadResume" class="inline-block bg-blue-600 text-white px-3 py-2 rounded hidden">Download Resume</a>
+      </div>
+    </section>
+
+    <section id="panelProfile" class="hidden mb-6">
+      <h2 class="text-lg font-semibold mb-2">Profile</h2>
+      <div id="profileArea" class="bg-white p-4 rounded shadow text-sm text-gray-700"></div>
+    </section>
+
+    <section id="panelCalendar" class="hidden mb-6">
+      <h2 class="text-lg font-semibold mb-2">Calendar</h2>
+      <div id="calendarArea" class="bg-white p-4 rounded shadow text-sm text-gray-700"></div>
+    </section>
+
+    <section id="panelAllJobs">
+      <h2 class="text-lg font-semibold mb-2">All Jobs</h2>
+      <div id="allJobs" class="grid grid-cols-1 gap-4"></div>
+    </section>
+  </main>
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const matches = JSON.parse(localStorage.getItem('matches') || '[]');
+
+    document.getElementById('summary').textContent = user.role === 'seeker' ? 'Job Seeker' : '';
+
+    const matchesEl = document.getElementById('matches');
+    if (matches.length === 0) {
+      matchesEl.innerHTML = '<p class="text-sm text-gray-500">No suggested jobs yet.</p>';
+    } else {
+      matches.forEach(m => {
+        const j = m.job;
+        const card = document.createElement('div');
+        card.className = 'p-4 bg-white rounded shadow';
+        card.innerHTML = `<div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold">${j.title} <span class="text-sm text-gray-500">@ ${j.company}</span></h3>
+              <p class="text-sm text-gray-500">${j.description}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-sm text-gray-700 font-bold">Score: ${m.score}</div>
+              <button class="mt-2 bg-blue-600 text-white px-3 py-1 rounded apply-btn" data-jobid="${j.id}">Apply</button>
+            </div>
+          </div>`;
+        matchesEl.appendChild(card);
+      });
+    }
+
+    // Load all jobs
+    fetch('/api/jobs').then(r=>r.json()).then(jobs=>{
+      const all = document.getElementById('allJobs');
+      jobs.forEach(j=>{
+        const c = document.createElement('div');
+        c.className = 'p-4 bg-white rounded shadow flex justify-between items-center';
+        c.innerHTML = `<div>
+            <div class="font-semibold">${j.title} <span class="text-sm text-gray-500">@ ${j.company}</span></div>
+            <div class="text-sm text-gray-500">${j.description}</div>
+          </div>
+          <div>
+            <button class="bg-green-600 text-white px-3 py-1 rounded apply-btn" data-jobid="${j.id}">Apply</button>
+          </div>`;
+        all.appendChild(c);
+      });
+
+      document.querySelectorAll('.apply-btn').forEach(b=>{
+        b.addEventListener('click', async (e)=>{
+          const jobId = Number(e.currentTarget.dataset.jobid);
+          const resp = await fetch('/api/apply', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({seekerId: user.seekerId, jobId})});
+          if (resp.ok) alert('Application submitted');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerFlow | Your Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ec5b13',
+                        secondary: '#221610',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 bg-secondary text-white p-6 hidden lg:block">
+        <div class="flex items-center gap-2 text-primary mb-12">
+            <span class="material-symbols-outlined text-3xl font-extrabold">work_history</span>
+            <span class="text-2xl font-800 tracking-tighter text-white">CareerFlow</span>
+        </div>
+
+        <nav class="space-y-6">
+            <a href="#" class="flex items-center gap-3 text-primary font-bold">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 text-white/60 hover:text-white transition-colors">
+                <span class="material-symbols-outlined">search</span> Browse Jobs
+            </a>
+            <a href="#" class="flex items-center gap-3 text-white/60 hover:text-white transition-colors">
+                <span class="material-symbols-outlined">description</span> Applications
+            </a>
+            <a href="#" class="flex items-center gap-3 text-white/60 hover:text-white transition-colors">
+                <span class="material-symbols-outlined">settings</span> Settings
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 p-8">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-800 text-secondary">Welcome back, seeker!</h1>
+                <p class="text-secondary/50">Here's what's happening with your job search today.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 glass rounded-xl text-secondary">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold">
+                    JD
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="glass p-6 rounded-2xl border border-secondary/5">
+                <div class="text-secondary/40 text-sm font-bold uppercase tracking-widest mb-2">Applications</div>
+                <div class="text-4xl font-800 text-secondary">24</div>
+                <div class="text-green-500 text-xs font-bold mt-2">+3 this week</div>
+            </div>
+            <div class="glass p-6 rounded-2xl border border-secondary/5">
+                <div class="text-secondary/40 text-sm font-bold uppercase tracking-widest mb-2">Interviews</div>
+                <div class="text-4xl font-800 text-secondary">06</div>
+                <div class="text-primary text-xs font-bold mt-2">Next: Tomorrow at 10 AM</div>
+            </div>
+            <div class="glass p-6 rounded-2xl border border-secondary/5">
+                <div class="text-secondary/40 text-sm font-bold uppercase tracking-widest mb-2">Profile Views</div>
+                <div class="text-4xl font-800 text-secondary">152</div>
+                <div class="text-secondary/30 text-xs font-bold mt-2">Last 30 days</div>
+            </div>
+        </div>
+
+        <!-- Featured Jobs -->
+        <h2 class="text-xl font-800 text-secondary mb-6">Recommended for you</h2>
+        <div class="grid gap-4">
+            <div class="glass p-6 rounded-2xl border border-secondary/5 flex items-center justify-between hover:border-primary/20 transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-200 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-slate-400">google</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-secondary">Senior Product Designer</h3>
+                        <p class="text-sm text-secondary/40">Google • Mountain View, CA</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">$150k - $200k</span>
+                    <button class="bg-secondary text-white px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Apply</button>
+                </div>
+            </div>
+
+            <div class="glass p-6 rounded-2xl border border-secondary/5 flex items-center justify-between hover:border-primary/20 transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-200 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-slate-400">hub</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-secondary">Frontend Engineer (React)</h3>
+                        <p class="text-sm text-secondary/40">Meta • Remote</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">$130k - $180k</span>
+                    <button class="bg-secondary text-white px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Apply</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

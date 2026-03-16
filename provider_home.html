@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Provider Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,system-ui,Arial,sans-serif}</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white shadow p-4">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">CareerFlow — Providers</h1>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto p-6">
+    <section class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Post a Job</h2>
+      <form id="jobForm" class="bg-white p-4 rounded shadow space-y-3">
+        <input name="title" placeholder="Job title" class="w-full border p-2 rounded" required />
+        <input name="company" placeholder="Company" class="w-full border p-2 rounded" />
+        <input name="skills" placeholder="Skills (comma separated)" class="w-full border p-2 rounded" />
+        <input name="roles" placeholder="Roles (comma separated)" class="w-full border p-2 rounded" />
+        <textarea name="description" placeholder="Description" class="w-full border p-2 rounded"></textarea>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Create Job</button>
+      </form>
+    </section>
+    <section>
+      <h2 class="text-lg font-semibold mb-2">Participants</h2>
+      <div id="participants" class="grid grid-cols-1 gap-4"></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('jobForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const payload = { title: f.get('title'), company: f.get('company'), skills: (f.get('skills')||'').split(',').map(s=>s.trim()).filter(Boolean), roles: (f.get('roles')||'').split(',').map(s=>s.trim()).filter(Boolean), description: f.get('description') };
+      const res = await fetch('/api/jobs', { method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+      if (res.ok) { alert('Job created'); loadParticipants(); }
+    });
+
+    async function loadParticipants(){
+      const res = await fetch('/api/jobs');
+      const jobs = await res.json();
+      const el = document.getElementById('participants');
+      el.innerHTML = '';
+      jobs.forEach(j=>{
+        const c = document.createElement('div');
+        c.className = 'p-4 bg-white rounded shadow';
+        c.innerHTML = `<div class="font-semibold">${j.title} <span class="text-sm text-gray-500">@ ${j.company}</span></div><div class="text-sm text-gray-500">${j.description}</div><div class="mt-2 text-xs text-gray-600">Skills: ${j.skills.join(', ')}</div>`;
+        el.appendChild(c);
+      });
+    }
+    loadParticipants();
+  </script>
+</body>
+</html>
